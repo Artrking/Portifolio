@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arthur Reis — Gestão & Análise de Projetos de TI</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0a;
+    --bg2: #111111;
+    --bg3: #1a1a1a;
+    --border: #2a2a2a;
+    --border-bright: #3a3a3a;
+    --accent: #c8a96e;
+    --accent2: #7fb3d3;
+    --text: #e8e4dc;
+    --text-muted: #888880;
+    --text-dim: #555550;
+    --danger: #c05a3a;
+    --success: #5a9a6a;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'IBM Plex Sans', sans-serif;
+    --display: 'Bebas Neue', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 300;
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* === GRID LINES === */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* === NAV === */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,10,0.95);
+    border-bottom: 1px solid var(--border);
+    padding: 0 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    backdrop-filter: blur(8px);
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  .nav-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--success);
+  }
+
+  .nav-status::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--success);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* === MAIN === */
+  main { position: relative; z-index: 1; }
+
+  /* === HERO === */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-left {
+    padding: 80px 48px;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 48px;
+  }
+
+  .hero-name {
+    font-family: var(--display);
+    font-size: clamp(72px, 10vw, 140px);
+    line-height: 0.9;
+    color: var(--text);
+    letter-spacing: 0.02em;
+  }
+
+  .hero-name span {
+    display: block;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    margin-top: 40px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    max-width: 360px;
+  }
+
+  .hero-sub strong {
+    color: var(--accent2);
+    font-weight: 500;
+  }
+
+  .hero-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 28px;
+    border: 1px solid var(--accent);
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    transition: all 0.2s;
+    width: fit-content;
+  }
+
+  .hero-cta:hover {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  .hero-cta-secondary {
+    border-color: var(--border-bright);
+    color: var(--text-muted);
+  }
+
+  .hero-cta-secondary:hover {
+    background: var(--border-bright);
+    color: var(--text);
+  }
+
+  /* === HERO RIGHT === */
+  .hero-right {
+    padding: 80px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .hero-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 40px;
+  }
+
+  .metric {
+    background: var(--bg);
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .metric-value {
+    font-family: var(--display);
+    font-size: 48px;
+    line-height: 1;
+    color: var(--accent);
+  }
+
+  .metric-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .hero-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .stack-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .stack-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 5px 12px;
+    border: 1px solid var(--border-bright);
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+  }
+
+  .tag.accent { border-color: var(--accent); color: var(--accent); }
+  .tag.blue { border-color: var(--accent2); color: var(--accent2); }
+
+  /* === SECTION HEADER === */
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+    padding: 40px 48px 32px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-number {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+  }
+
+  .section-title {
+    font-family: var(--display);
+    font-size: 42px;
+    letter-spacing: 0.04em;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* === SERVICES === */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+
+  .service-card {
+    padding: 40px 36px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card:nth-child(3n) { border-right: none; }
+  .service-card:nth-last-child(-n+3) { border-bottom: none; }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--accent);
+    transition: height 0.3s;
+  }
+
+  .service-card:hover::before { height: 100%; }
+  .service-card:hover { background: var(--bg2); }
+
+  .service-icon {
+    font-family: var(--display);
+    font-size: 52px;
+    color: var(--border-bright);
+    line-height: 1;
+    margin-bottom: 20px;
+    transition: color 0.2s;
+  }
+
+  .service-card:hover .service-icon { color: var(--accent); }
+
+  .service-name {
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+
+  .service-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .service-deliverable {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.06em;
+  }
+
+  .service-deliverable span {
+    color: var(--accent2);
+  }
+
+  /* === PROJECTS === */
+  .projects-list { display: flex; flex-direction: column; }
+
+  .project-row {
+    display: grid;
+    grid-template-columns: 80px 1fr 200px 160px;
+    align-items: start;
+    padding: 36px 48px;
+    border-bottom: 1px solid var(--border);
+    gap: 32px;
+    transition: background 0.2s;
+    cursor: default;
+  }
+
+  .project-row:hover { background: var(--bg2); }
+
+  .project-num {
+    font-family: var(--display);
+    font-size: 36px;
+    color: var(--border-bright);
+    line-height: 1;
+  }
+
+  .project-title {
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .project-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  .project-tools {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 4px;
+  }
+
+  .project-tool {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.06em;
+  }
+
+  .project-status {
+    text-align: right;
+    padding-top: 4px;
+  }
+
+  .status-badge {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border: 1px solid;
+  }
+
+  .status-badge.academic { border-color: var(--accent); color: var(--accent); }
+  .status-badge.concept { border-color: var(--accent2); color: var(--accent2); }
+  .status-badge.available { border-color: var(--success); color: var(--success); }
+
+  /* === PROCESS === */
+  .process-section { border-bottom: 1px solid var(--border); }
+
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+  }
+
+  .process-step {
+    padding: 40px 28px;
+    border-right: 1px solid var(--border);
+    position: relative;
+  }
+
+  .process-step:last-child { border-right: none; }
+
+  .process-step-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+  }
+
+  .process-step-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+
+  .process-step-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  .process-arrow {
+    position: absolute;
+    right: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    background: var(--bg);
+    border: 1px solid var(--border-bright);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    font-size: 10px;
+    color: var(--accent);
+  }
+
+  .process-step:last-child .process-arrow { display: none; }
+
+  /* === ABOUT === */
+  .about-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .about-left {
+    padding: 60px 48px;
+    border-right: 1px solid var(--border);
+  }
+
+  .about-text {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 24px;
+  }
+
+  .about-text strong { color: var(--text); font-weight: 500; }
+
+  .about-right {
+    padding: 60px 48px;
+  }
+
+  .competency {
+    margin-bottom: 28px;
+  }
+
+  .competency-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .competency-name {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+  }
+
+  .competency-level {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  .competency-bar {
+    height: 2px;
+    background: var(--border);
+    position: relative;
+  }
+
+  .competency-fill {
+    position: absolute;
+    left: 0; top: 0;
+    height: 100%;
+    background: var(--accent);
+    transition: width 1s ease;
+  }
+
+  .competency-fill.blue { background: var(--accent2); }
+
+  /* === CONTACT === */
+  .contact-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .contact-left {
+    padding: 80px 48px;
+    border-right: 1px solid var(--border);
+  }
+
+  .contact-headline {
+    font-family: var(--display);
+    font-size: 72px;
+    line-height: 0.9;
+    color: var(--text);
+    margin-bottom: 32px;
+  }
+
+  .contact-headline span { color: var(--accent); display: block; }
+
+  .contact-body {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    max-width: 360px;
+    margin-bottom: 40px;
+  }
+
+  .contact-right {
+    padding: 80px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 24px;
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+  }
+
+  .contact-item:hover {
+    border-color: var(--accent);
+    background: var(--bg2);
+  }
+
+  .contact-item-icon {
+    font-family: var(--display);
+    font-size: 24px;
+    color: var(--accent);
+    width: 32px;
+    text-align: center;
+  }
+
+  .contact-item-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .contact-item-value {
+    font-size: 14px;
+    color: var(--text);
+  }
+
+  /* === FOOTER === */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 24px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-left {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+  }
+
+  .footer-right {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  /* === ANIMATIONS === */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-left > * {
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-left > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero-left > *:nth-child(2) { animation-delay: 0.25s; }
+  .hero-left > *:nth-child(3) { animation-delay: 0.4s; }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { border-top: 1px solid var(--border); padding: 40px 24px; }
+    .hero-left { padding: 60px 24px; }
+    .section-header { padding: 32px 24px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .service-card { border-right: none; }
+    .project-row { grid-template-columns: 48px 1fr; padding: 24px; gap: 16px; }
+    .project-tools, .project-status { display: none; }
+    .process-grid { grid-template-columns: 1fr; }
+    .process-step { border-right: none; border-bottom: 1px solid var(--border); }
+    .process-arrow { display: none; }
+    .about-section { grid-template-columns: 1fr; }
+    .about-left { border-right: none; border-bottom: 1px solid var(--border); }
+    .contact-section { grid-template-columns: 1fr; }
+    .contact-left { border-right: none; border-bottom: 1px solid var(--border); }
+    .about-left, .about-right, .contact-left, .contact-right { padding: 40px 24px; }
+    footer { flex-direction: column; gap: 8px; padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">AR_PORTFOLIO // v1.0</span>
+  <ul class="nav-links">
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#projetos">Projetos</a></li>
+    <li><a href="#processo">Processo</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <span class="nav-status">Disponível para projetos</span>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">// Gestão & Análise de Projetos de TI — Brasil</div>
+    <div>
+      <h1 class="hero-name">
+        Arthur<span>Reis.</span>
+      </h1>
+      <p class="hero-sub">
+        Especialista em <strong>planejamento estratégico</strong>, modelagem de processos e gestão de projetos de TI — do levantamento de requisitos até a entrega com documentação completa.
+      </p>
+    </div>
+    <div class="hero-bottom">
+      <a href="#contato" class="hero-cta">→ Solicitar proposta</a>
+      <a href="#projetos" class="hero-cta hero-cta-secondary">→ Ver projetos</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-metrics">
+      <div class="metric">
+        <span class="metric-value">BPM</span>
+        <span class="metric-label">Modelagem de processos</span>
+      </div>
+      <div class="metric">
+        <span class="metric-value">360°</span>
+        <span class="metric-label">Documentação completa</span>
+      </div>
+      <div class="metric">
+        <span class="metric-value">SWOT</span>
+        <span class="metric-label">Análise estratégica</span>
+      </div>
+      <div class="metric">
+        <span class="metric-value">0</span>
+        <span class="metric-label">Surpresas no projeto</span>
+      </div>
+    </div>
+
+    <div class="hero-stack">
+      <p class="stack-label">// Ferramentas & metodologias</p>
+      <div class="stack-tags">
+        <span class="tag accent">BPM</span>
+        <span class="tag accent">SWOT</span>
+        <span class="tag accent">BPMN</span>
+        <span class="tag blue">Bizzagi</span>
+        <span class="tag blue">Notion</span>
+        <span class="tag blue">Trello</span>
+        <span class="tag">Gestão de riscos</span>
+        <span class="tag">Infraestrutura de TI</span>
+        <span class="tag">Documentação técnica</span>
+        <span class="tag">Análise de requisitos</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="servicos">
+  <div class="section-header">
+    <span class="section-number">01</span>
+    <h2 class="section-title">SERVIÇOS</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="services-grid">
+
+    <div class="service-card">
+      <div class="service-icon">PM</div>
+      <h3 class="service-name">Gestão de projetos de TI</h3>
+      <p class="service-desc">Coordenação completa do projeto: escopo, cronograma, alocação de recursos e acompanhamento das entregas. Seu projeto não foge do trilho.</p>
+      <p class="service-deliverable">Entrega: <span>Plano de projeto + relatórios de status</span></p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">BPM</div>
+      <h3 class="service-name">Modelagem e otimização de processos</h3>
+      <p class="service-desc">Mapeamento AS-IS e TO-BE com notação BPMN. Identificação de gargalos, redundâncias e oportunidades de automação nos seus fluxos de trabalho.</p>
+      <p class="service-deliverable">Entrega: <span>Diagramas BPMN + relatório de melhorias</span></p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">DOC</div>
+      <h3 class="service-name">Documentação técnica completa</h3>
+      <p class="service-desc">Produção de EAP, especificação de requisitos (funcional e não funcional), manuais de projeto e registros de decisões técnicas.</p>
+      <p class="service-deliverable">Entrega: <span>Pacote documental completo</span></p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">RISK</div>
+      <h3 class="service-name">Análise e gestão de riscos</h3>
+      <p class="service-desc">Identificação antecipada de ameaças ao projeto com matriz de probabilidade e impacto. Planos de contingência para cada risco crítico mapeado.</p>
+      <p class="service-deliverable">Entrega: <span>Matriz de riscos + plano de resposta</span></p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">INFRA</div>
+      <h3 class="service-name">Planejamento de infraestrutura</h3>
+      <p class="service-desc">Levantamento, especificação e planejamento de ambientes de TI. Dimensionamento de recursos, topologia de rede e requisitos de segurança.</p>
+      <p class="service-deliverable">Entrega: <span>Relatório de infraestrutura + diagrama</span></p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">STRAT</div>
+      <h3 class="service-name">Análise estratégica (SWOT)</h3>
+      <p class="service-desc">Diagnóstico do ambiente interno e externo de projetos ou iniciativas de TI. Identificação de forças, fraquezas, oportunidades e ameaças com plano de ação.</p>
+      <p class="service-deliverable">Entrega: <span>Relatório SWOT + recomendações</span></p>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projetos">
+  <div class="section-header">
+    <span class="section-number">02</span>
+    <h2 class="section-title">PROJETOS</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="projects-list">
+
+    <div class="project-row">
+      <span class="project-num">01</span>
+      <div>
+        <h3 class="project-title">Planejamento de infraestrutura — sistema de gestão acadêmica</h3>
+        <p class="project-desc">Levantamento de requisitos, especificação de servidores, topologia de rede e política de backup para sistema web de gestão universitária. Incluiu análise de riscos de disponibilidade e plano de contingência.</p>
+      </div>
+      <div class="project-tools">
+        <span class="project-tool">// Bizagi</span>
+        <span class="project-tool">// Diagrama de rede</span>
+        <span class="project-tool">// Matriz de riscos</span>
+      </div>
+      <div class="project-status">
+        <span class="status-badge academic">Acadêmico</span>
+      </div>
+    </div>
+
+    <div class="project-row">
+      <span class="project-num">02</span>
+      <div>
+        <h3 class="project-title">Modelagem de processos — fluxo de atendimento interno</h3>
+        <p class="project-desc">Mapeamento completo do processo de atendimento e abertura de chamados em um ambiente organizacional. Modelagem AS-IS, identificação de gargalos e proposta de fluxo TO-BE com estimativa de redução de tempo.</p>
+      </div>
+      <div class="project-tools">
+        <span class="project-tool">// BPMN 2.0</span>
+        <span class="project-tool">// Bizagi Modeler</span>
+        <span class="project-tool">// Análise de gap</span>
+      </div>
+      <div class="project-status">
+        <span class="status-badge academic">Acadêmico</span>
+      </div>
+    </div>
+
+    <div class="project-row">
+      <span class="project-num">03</span>
+      <div>
+        <h3 class="project-title">Documentação de projeto — aplicativo mobile para campus</h3>
+        <p class="project-desc">Produção completa de documentação de um aplicativo de apoio estudantil: escopo, EAP, cronograma, especificação de requisitos, análise SWOT e registro de riscos do projeto.</p>
+      </div>
+      <div class="project-tools">
+        <span class="project-tool">// EAP / WBS</span>
+        <span class="project-tool">// SWOT</span>
+        <span class="project-tool">// Requisitos</span>
+      </div>
+      <div class="project-status">
+        <span class="status-badge academic">Acadêmico</span>
+      </div>
+    </div>
+
+    <div class="project-row">
+      <span class="project-num">04</span>
+      <div>
+        <h3 class="project-title">Disponível — seu projeto aqui</h3>
+        <p class="project-desc">Estou disponível para novos projetos freelance. Se você precisa de planejamento, gestão, modelagem de processos ou documentação completa para seu projeto de TI, vamos conversar.</p>
+      </div>
+      <div class="project-tools">
+        <span class="project-tool">// A definir</span>
+      </div>
+      <div class="project-status">
+        <span class="status-badge available">Disponível</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="processo" class="process-section">
+  <div class="section-header">
+    <span class="section-number">03</span>
+    <h2 class="section-title">COMO TRABALHO</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="process-grid">
+    <div class="process-step">
+      <p class="process-step-num">ETAPA 01</p>
+      <h3 class="process-step-title">Briefing & diagnóstico</h3>
+      <p class="process-step-desc">Reunião inicial para entender o contexto, objetivos, restrições e expectativas. Levantamento do ambiente atual.</p>
+      <div class="process-arrow">→</div>
+    </div>
+    <div class="process-step">
+      <p class="process-step-num">ETAPA 02</p>
+      <h3 class="process-step-title">Análise & planejamento</h3>
+      <p class="process-step-desc">Elaboração do escopo, cronograma, identificação de riscos e definição das entregas do projeto com clareza.</p>
+      <div class="process-arrow">→</div>
+    </div>
+    <div class="process-step">
+      <p class="process-step-num">ETAPA 03</p>
+      <h3 class="process-step-title">Execução documentada</h3>
+      <p class="process-step-desc">Desenvolvimento das entregas com registro contínuo. Nenhuma decisão tomada sem documentação e aprovação.</p>
+      <div class="process-arrow">→</div>
+    </div>
+    <div class="process-step">
+      <p class="process-step-num">ETAPA 04</p>
+      <h3 class="process-step-title">Revisão & validação</h3>
+      <p class="process-step-desc">Revisão colaborativa com o cliente. Ajustes baseados em feedback antes de qualquer entrega final.</p>
+      <div class="process-arrow">→</div>
+    </div>
+    <div class="process-step">
+      <p class="process-step-num">ETAPA 05</p>
+      <h3 class="process-step-title">Entrega & encerramento</h3>
+      <p class="process-step-desc">Pacote completo de documentação entregue. Encerramento formal com registro de lições aprendidas.</p>
+      <div class="process-arrow">→</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="sobre" class="about-section">
+  <div class="section-header" style="grid-column: 1 / -1; border-bottom: 1px solid var(--border);">
+    <span class="section-number">04</span>
+    <h2 class="section-title">SOBRE</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-left">
+    <p class="about-text">
+      Sou <strong>Arthur Reis</strong>, estudante de Ciência da Computação em fase final de graduação, com foco em tudo que acontece <strong>antes e ao redor</strong> do código: planejamento, processos, análise e gestão.
+    </p>
+    <p class="about-text">
+      Enquanto a maioria foca em escrever software, eu foco em garantir que o projeto certo seja feito do jeito certo — com escopo claro, riscos mapeados, processos otimizados e documentação que realmente serve ao time.
+    </p>
+    <p class="about-text">
+      Tenho experiência com <strong>modelagem BPMN</strong>, <strong>análise SWOT</strong>, <strong>planejamento de infraestrutura de TI</strong> e produção de documentação técnica completa — desde o levantamento de requisitos até o encerramento formal do projeto.
+    </p>
+    <p class="about-text">
+      Trabalho com clareza, organização e compromisso com prazos. Meu objetivo é simples: <strong>zero surpresas, entrega completa</strong>.
+    </p>
+  </div>
+  <div class="about-right">
+    <p class="stack-label" style="margin-bottom: 28px;">// Nível de competência</p>
+
+    <div class="competency">
+      <div class="competency-header">
+        <span class="competency-name">Modelagem de processos (BPM/BPMN)</span>
+        <span class="competency-level">Avançado</span>
+      </div>
+      <div class="competency-bar"><div class="competency-fill" style="width: 85%"></div></div>
+    </div>
+
+    <div class="competency">
+      <div class="competency-header">
+        <span class="competency-name">Documentação técnica de projetos</span>
+        <span class="competency-level">Avançado</span>
+      </div>
+      <div class="competency-bar"><div class="competency-fill" style="width: 88%"></div></div>
+    </div>
+
+    <div class="competency">
+      <div class="competency-header">
+        <span class="competency-name">Gestão de riscos</span>
+        <span class="competency-level">Intermediário+</span>
+      </div>
+      <div class="competency-bar"><div class="competency-fill blue" style="width: 75%"></div></div>
+    </div>
+
+    <div class="competency">
+      <div class="competency-header">
+        <span class="competency-name">Planejamento de infraestrutura de TI</span>
+        <span class="competency-level">Intermediário</span>
+      </div>
+      <div class="competency-bar"><div class="competency-fill blue" style="width: 70%"></div></div>
+    </div>
+
+    <div class="competency">
+      <div class="competency-header">
+        <span class="competency-name">Análise estratégica (SWOT / 5W2H)</span>
+        <span class="competency-level">Avançado</span>
+      </div>
+      <div class="competency-bar"><div class="competency-fill" style="width: 82%"></div></div>
+    </div>
+
+    <div class="competency">
+      <div class="competency-header">
+        <span class="competency-name">Gerenciamento de cronograma e escopo</span>
+        <span class="competency-level">Intermediário+</span>
+      </div>
+      <div class="competency-bar"><div class="competency-fill blue" style="width: 72%"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contato" class="contact-section">
+  <div class="contact-left">
+    <h2 class="contact-headline">
+      VAMOS<span>TRABALHAR?</span>
+    </h2>
+    <p class="contact-body">
+      Disponível para projetos freelance de qualquer porte. Envie um e-mail descrevendo o que você precisa e responderei com uma proposta em até 48 horas.
+    </p>
+    <a href="mailto:arthurvitorrreis@gmail.com" class="hero-cta">→ Enviar e-mail</a>
+  </div>
+  <div class="contact-right">
+    <a href="mailto:arthurvitorrreis@gmail.com" class="contact-item">
+      <div class="contact-item-icon">@</div>
+      <div>
+        <span class="contact-item-label">E-mail</span>
+        <span class="contact-item-value">arthurvitorrreis@gmail.com</span>
+      </div>
+    </a>
+    <div class="contact-item">
+      <div class="contact-item-icon">BR</div>
+      <div>
+        <span class="contact-item-label">Localização</span>
+        <span class="contact-item-value">São Paulo, Brasil — remoto</span>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-item-icon">→</div>
+      <div>
+        <span class="contact-item-label">Disponibilidade</span>
+        <span class="contact-item-value">Projetos freelance — imediato</span>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-item-icon">$</div>
+      <div>
+        <span class="contact-item-label">Modelo de trabalho</span>
+        <span class="contact-item-value">Por projeto ou hora — a combinar</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span class="footer-left">© 2025 Arthur Reis — Gestão de Projetos de TI</span>
+  <span class="footer-right">arthurvitorrreis@gmail.com</span>
+</footer>
+
+</body>
+</html>
